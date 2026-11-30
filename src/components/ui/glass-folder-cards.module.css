@@ -1,0 +1,107 @@
+.folder {
+  --folder-field: var(--folder-soft);
+}
+
+:global(.dark) .folder {
+  --folder-field: var(--folder-soft-dark);
+}
+
+.iconBack {
+  fill: var(--folder-swatch);
+}
+
+.iconFront {
+  fill: color-mix(in oklch, var(--folder-swatch) 62%, var(--folder-field));
+  stroke: var(--folder-field);
+  stroke-width: 9px;
+}
+
+.cover {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9px;
+  background: radial-gradient(ellipse at 50% 25%, var(--folder-field), var(--card) 96%);
+}
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: 49%;
+  aspect-ratio: 340 / 300;
+}
+
+.back {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  fill: var(--folder-swatch);
+  filter: drop-shadow(0 10px 14px oklch(0.22 0.02 70 / 26%));
+}
+
+.sheet {
+  position: absolute;
+  top: 20%;
+  left: 13%;
+  width: 74%;
+  aspect-ratio: 16 / 10;
+  transform: translateX(var(--folder-offset)) rotate(var(--folder-rotation));
+  transform-origin: 50% 100%;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  background: var(--card);
+  box-shadow: 0 5px 14px oklch(0.22 0.02 70 / 24%);
+}
+
+.sheet > img {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: top;
+}
+
+.front,
+.rim {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  width: 100%;
+  height: 66%;
+  transform-origin: 50% 100%;
+}
+
+.front {
+  background: linear-gradient(
+    156deg,
+    color-mix(in oklch, var(--folder-field) 68%, transparent),
+    color-mix(in oklch, var(--folder-swatch) 72%, transparent)
+  );
+  backdrop-filter: blur(6px) saturate(1.05);
+}
+
+.rim {
+  overflow: visible;
+  fill: none;
+  stroke: color-mix(in oklch, white 60%, var(--folder-swatch));
+  stroke-opacity: 0.55;
+  stroke-width: 1.2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet,
+  .front,
+  .rim {
+    transition: transform 320ms cubic-bezier(.2, .8, .2, 1);
+  }
+
+  :is(a:hover, a:focus-visible, a[data-drop-active]) .sheet {
+    transform: translate(var(--folder-offset), -19%) rotate(var(--folder-rotation));
+  }
+
+  :is(a:hover, a:focus-visible, a[data-drop-active]) :is(.front, .rim) {
+    transform: perspective(300px) rotateX(-12deg);
+  }
+}

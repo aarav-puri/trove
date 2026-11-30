@@ -1,0 +1,211 @@
+{
+  "generatedAt": "2026-11-30T00:38:27.917Z",
+  "collections": [
+    {
+      "key": "design",
+      "name": "Design References",
+      "description": "Landing pages and product sites with layouts worth borrowing.",
+      "color": "ember"
+    },
+    {
+      "key": "saas",
+      "name": "SaaS Products",
+      "description": "Products whose onboarding, pricing or positioning stood out.",
+      "color": "sage"
+    },
+    {
+      "key": "dev",
+      "name": "Developer Tools",
+      "description": "Tools for shipping faster, and docs that are a joy to read.",
+      "color": "sky"
+    },
+    {
+      "key": "ai",
+      "name": "AI Tools",
+      "description": "Assistants, models and AI-native products to keep an eye on.",
+      "color": "plum"
+    }
+  ],
+  "websites": [
+    {
+      "url": "https://linear.app",
+      "collection": "saas",
+      "notes": "The benchmark for calm product marketing. The product dashboard is the hero and assembles itself on load.",
+      "title": "Linear \u2013 The system for product development",
+      "description": "Purpose-built for planning and building products with AI agents.",
+      "faviconUrl": "https://linear.app/static/apple-touch-icon.png?v=2",
+      "ogImageUrl": "https://linear.app/api/og/main?title=Linear&v=4",
+      "screenshotPath": "demo/linear-app.jpg"
+    },
+    {
+      "url": "https://stripe.com",
+      "collection": "design",
+      "notes": "Mesh gradient hero. Great example of dense content that still feels light.",
+      "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+      "description": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models, and manage money movement.",
+      "faviconUrl": "https://images.stripeassets.com/fzn2n1nzq965/4vVgZi0ZMoEzOhkcv7EVwK/8cce6fdcf2733b2ec8e99548908847ed/favicon.png?w=180&h=180",
+      "ogImageUrl": "https://b.stripecdn.com/mkt-ssr-statics/assets/_next/static/media/stripe.37119086.jpg",
+      "screenshotPath": "demo/stripe-com.jpg"
+    },
+    {
+      "url": "https://vercel.com",
+      "collection": "dev",
+      "title": "Agentic Infrastructure - Vercel",
+      "description": "The autonomous stack for every app and agent.",
+      "faviconUrl": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-57x57.png",
+      "ogImageUrl": "https://lishhsx6kmthaacj.public.blob.vercel-storage.com/og-home-not-x.png",
+      "screenshotPath": "demo/vercel-com.jpg",
+      "notes": "Monochrome and bold. Huge type, one triangle, lots of black and white space."
+    },
+    {
+      "url": "https://www.raycast.com",
+      "collection": "dev",
+      "notes": "Reference for the command menu: keyboard hints, grouped results, instant preview.",
+      "title": "Raycast - Your shortcut to everything",
+      "description": "A collection of powerful productivity tools all within an extendable launcher.",
+      "faviconUrl": "https://www.raycast.com/favicon-production.png",
+      "ogImageUrl": "https://www.raycast.com/opengraph-image-pwu6ef.png?opengraph-image.1f-98etzkaz5s.png",
+      "screenshotPath": "demo/raycast-com.jpg"
+    },
+    {
+      "url": "https://mdxcn.dev",
+      "collection": "design",
+      "notes": "Precise and developer-native: dashed frames, corner marks, live demos instead of claims.",
+      "title": "mdxcn: markdown-friendly components",
+      "description": "React components for MDX docs, drawn with text: callouts, steps, terminals, timelines, tables and charts. Write them as plain Markdown, paste them into a README as text, and install them with the shadcn CLI.",
+      "faviconUrl": "https://www.mdxcn.dev/apple-icon?6ff46cc5c8a86ad6",
+      "ogImageUrl": "https://mdxcn.dev/og.png",
+      "screenshotPath": "demo/mdxcn-dev.jpg"
+    },
+    {
+      "url": "https://supabase.com",
+      "collection": "dev",
+      "title": "Supabase | The Postgres Development Platform",
+      "description": "Build production-grade applications with a Postgres database, Authentication, instant APIs, Realtime, Functions, Storage and Vector embeddings. Start for free.",
+      "faviconUrl": "https://supabase.com/favicon/apple-icon-180x180.png",
+      "ogImageUrl": "https://supabase.com/images/og/supabase-og.png",
+      "screenshotPath": "demo/supabase-com.jpg",
+      "notes": "Dark UI with a single green accent. A real dashboard shown right in the hero."
+    },
+    {
+      "url": "https://www.anthropic.com/claude",
+      "collection": "ai",
+      "notes": "Warm, editorial tone for an AI product. Nice restraint.",
+      "title": "Claude | The AI assistant for work",
+      "description": "Claude is the AI assistant that gets work done. Hand off tasks, turn ideas into decks, spreadsheets and prototypes, and run scheduled tasks.",
+      "faviconUrl": "https://claude.com/icon.png",
+      "ogImageUrl": "https://assets.claude.com/0127845de9b30f0146d7d45c49049be8b749b158.jpg?w=2400&h=1260&fit=crop",
+      "screenshotPath": "demo/anthropic-com.jpg"
+    },
+    {
+      "url": "https://www.framer.com",
+      "collection": "design",
+      "title": "Framer: Free website builder and AI design agent",
+      "description": "The free website builder with a design agent that takes you from idea to launch. Changes stay editable, with hosting, CMS, analytics, SEO, and AEO built in.",
+      "faviconUrl": "https://framerusercontent.com/images/aXvo6HfUhqvR7oFjFL8b4AcyGfg.png",
+      "ogImageUrl": "https://framerusercontent.com/images/vt65Mbfi3w8ymfTyRfbmgM4Tyo.png",
+      "screenshotPath": "demo/framer-com.jpg",
+      "notes": "Motion-heavy hero. A good reference for scroll-driven animation."
+    },
+    {
+      "url": "https://cal.com",
+      "collection": "saas",
+      "notes": "Pricing page is very clear: three tiers, honest comparison table.",
+      "title": "Cal.com | Scheduling Software for Online Bookings",
+      "description": "The highest-rated scheduling system that helps you grow your business and better find time.",
+      "faviconUrl": "https://cal.com/apple-icon.png?apple-icon.3ttu6-hm-t9l0.png?dpl=dpl_Fvx6f4qUsDVt68D7DJK68jC3cxXJ",
+      "ogImageUrl": "https://cal.com/og/index.png",
+      "screenshotPath": "demo/cal-com.jpg"
+    },
+    {
+      "url": "https://resend.com",
+      "collection": "dev",
+      "notes": "Beautiful developer marketing. Code samples front and centre.",
+      "title": "Resend \u00b7 Email for developers",
+      "description": "The best way to reach humans instead of spam folders. Deliver transactional and marketing emails at scale.",
+      "faviconUrl": "https://resend.com/static/favicons/favicon-marketing@57x57.png?v=1",
+      "ogImageUrl": "https://resend.com/static/cover.jpg",
+      "screenshotPath": "demo/resend-com.jpg"
+    },
+    {
+      "url": "https://ui.shadcn.com",
+      "collection": "dev",
+      "title": "shadcn/ui - The Foundation for your Design System",
+      "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+      "faviconUrl": "https://ui.shadcn.com/apple-touch-icon.png",
+      "ogImageUrl": "https://ui.shadcn.com/og?title=The%20Foundation%20for%20your%20Design%20System&description=Composable%2C%20accessible%20components%20with%20thoughtful%20defaults.%20Build%20your%20own%20component%20library%20with%20code%20you%20can%20customize%2C%20extend%2C%20and%20make%20your%20own.",
+      "screenshotPath": "demo/ui-shadcn-com.jpg",
+      "notes": "Neutral palette, tight spacing and a great dark mode. Clean component docs."
+    },
+    {
+      "url": "https://www.fontshare.com",
+      "collection": "design",
+      "title": "Fontshare: Quality Fonts. Free.",
+      "description": "Fontshare is a free fonts service from the Indian Type Foundry (ITF), making quality fonts accessible to all.",
+      "faviconUrl": "https://www.fontshare.com/static/favicon.png",
+      "ogImageUrl": "https://www.fontshare.com/assets/images/share.f415a558.jpg",
+      "screenshotPath": "demo/fontshare-com.jpg",
+      "notes": "Type specimens done well: big sample text and simple filters."
+    },
+    {
+      "url": "https://21st.dev",
+      "collection": "design",
+      "title": "React Components, Templates & Themes \u2014 12,000+ Crafted UI | 21st",
+      "description": "12,000+ hand-crafted React and Tailwind CSS components, templates, and shadcn themes by real design engineers. Preview live, install with one command \u2014 for you and your AI agent.",
+      "faviconUrl": "https://21st.dev/apple-touch-icon.png",
+      "ogImageUrl": "https://21st.dev/opengraph-image.png",
+      "screenshotPath": "demo/21st-dev.jpg",
+      "notes": "A gallery of live component previews in a tidy card grid."
+    },
+    {
+      "url": "https://www.notion.com",
+      "collection": "saas",
+      "title": "A shared brain for your team and agents. | Notion",
+      "description": "Notion is where your company\u2019s knowledge and context lives so your team and agents can get more done, faster.",
+      "faviconUrl": "https://www.notion.com/front-static/logo-ios.png",
+      "ogImageUrl": "https://www.notion.com/front-static/meta/homepage-dollywood.jpg",
+      "screenshotPath": "demo/notion-com.jpg",
+      "notes": "Friendly illustrations on a calm, light layout."
+    },
+    {
+      "url": "https://excalidraw.com",
+      "collection": "dev",
+      "title": "Excalidraw \u2014 Collaborative whiteboarding made easy",
+      "description": "Excalidraw is a virtual collaborative whiteboard tool that lets you easily sketch diagrams that have a hand-drawn feel to them.",
+      "faviconUrl": "https://excalidraw.com/apple-touch-icon.png",
+      "ogImageUrl": "https://excalidraw.com/og-image-3.png",
+      "screenshotPath": "demo/excalidraw-com.jpg",
+      "notes": "Hand-drawn style that still feels polished."
+    },
+    {
+      "url": "https://www.perplexity.ai",
+      "collection": "ai",
+      "title": "perplexity.ai",
+      "description": null,
+      "faviconUrl": null,
+      "ogImageUrl": null,
+      "screenshotPath": "demo/perplexity-ai.jpg",
+      "notes": "Search-first layout: one input, nothing competing with it."
+    },
+    {
+      "url": "https://huggingface.co",
+      "collection": "ai",
+      "title": "Hugging Face \u2013 The AI community building the future.",
+      "description": "We\u2019re on a journey to advance and democratize artificial intelligence through open source and open science.",
+      "faviconUrl": "https://huggingface.co/favicon.ico",
+      "ogImageUrl": "https://huggingface.co/front/thumbnails/v2-2.png",
+      "screenshotPath": "demo/huggingface-co.jpg",
+      "notes": "Dense community dashboard built from lots of small cards."
+    },
+    {
+      "url": "https://arc.net",
+      "collection": "design",
+      "notes": "Personality done right: colourful but still disciplined.",
+      "title": "A farewell to Arc",
+      "description": "Arc is sunsetting on December 22, 2026. What happens next and the transition to Dia.",
+      "faviconUrl": "https://arc.net/favicon.png",
+      "ogImageUrl": "https://arc.net/farewell/og.png",
+      "screenshotPath": "demo/arc-net.jpg"
+    }
+  ]
+}
