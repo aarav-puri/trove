@@ -8,7 +8,7 @@
 
 ### Save the sites you like. Find them again.
 
-Trove is a library for the websites whose design you love. Save a site and Trove keeps its screenshot, page text and your notes. Then Claude, ChatGPT, Cursor and other assistants can pull from it over MCP when they design something for you.
+Trove is a library for the websites whose design you love. Save a site and Trove keeps its screenshot, page text and your notes. Then ai agents can pull from it over MCP when they design something for you.
 
 [**Open Trove**](https://trove-library.vercel.app) · [How it works](#how-it-works) · [Connecting assistants](#connecting-assistants) · [Run it locally](#run-it-locally)
 
