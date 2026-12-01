@@ -67,9 +67,9 @@ const InfiniteSlider = memo(function InfiniteSlider({
 
   return (
     <div className="overflow-hidden">
-      <motion.div ref={ref} className="flex w-max" style={{ x: translation, gap }} {...hover}>
-        {children}
-        {children}
+      <motion.div ref={ref} className="flex w-max motion-reduce:w-full motion-reduce:!transform-none" style={{ x: translation, gap }} {...hover}>
+        <ul className="flex shrink-0 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:!gap-x-6 motion-reduce:!gap-y-3" style={{ gap }}>{children}</ul>
+        <ul aria-hidden="true" className="flex shrink-0 motion-reduce:hidden" style={{ gap }}>{children}</ul>
       </motion.div>
     </div>
   );
@@ -77,10 +77,10 @@ const InfiniteSlider = memo(function InfiniteSlider({
 
 export function LogoMarquee({ logos, className }: { logos: MarqueeLogo[]; className?: string }) {
   return (
-    <div className={cn("mx-auto max-w-[1080px] overflow-hidden py-3 [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]", className)}>
-      <InfiniteSlider gap={48} duration={60} durationOnHover={140}>
+    <div className={cn("mx-auto max-w-[1080px] overflow-hidden py-3 motion-safe:[mask-image:linear-gradient(to_right,transparent,black_9%,black_91%,transparent)]", className)}>
+      <InfiniteSlider gap={52} duration={54} durationOnHover={130}>
         {logos.map((logo) => (
-          <span
+          <li
             key={logo.name}
             className="group/logo flex shrink-0 items-center gap-2.5 text-[15px] font-medium tracking-[-0.01em] text-muted-foreground transition-colors hover:text-foreground"
           >
@@ -91,24 +91,20 @@ export function LogoMarquee({ logos, className }: { logos: MarqueeLogo[]; classN
               <img src={logo.darkSrc} alt="" className="hidden size-6 grayscale opacity-70 transition duration-300 group-hover/logo:opacity-100 group-hover/logo:grayscale-0 dark:block" />
             )}
             {logo.name}
-          </span>
+          </li>
         ))}
       </InfiniteSlider>
     </div>
   );
 }
 
-/** MCP clients that can connect to Trove. */
+/** Leading coding agents in Stack Overflow's 2026 Developer Survey, plus chat clients. */
 export const MCP_CLIENTS: MarqueeLogo[] = [
-  { name: "Claude", src: "/logos/claude.svg" },
-  { name: "ChatGPT", src: "/logos/openai.svg", darkSrc: "/logos/openai-dark.svg" },
   { name: "Claude Code", src: "/logos/claude-code.svg" },
-  { name: "Cursor", src: "/logos/cursor.svg", darkSrc: "/logos/cursor-dark.svg" },
-  { name: "Windsurf", src: "/logos/windsurf.svg", darkSrc: "/logos/windsurf-dark.svg" },
-  { name: "VS Code", src: "/logos/vscode.svg" },
   { name: "GitHub Copilot", src: "/logos/copilot.svg", darkSrc: "/logos/copilot-dark.svg" },
-  { name: "Zed", src: "/logos/zed.svg", darkSrc: "/logos/zed-dark.svg" },
-  { name: "Raycast", src: "/logos/raycast.svg" },
-  { name: "Gemini", src: "/logos/gemini.svg" },
-  { name: "Mistral", src: "/logos/mistral.svg" },
+  { name: "OpenAI Codex", src: "/logos/openai.svg", darkSrc: "/logos/openai-dark.svg" },
+  { name: "Cursor", src: "/logos/cursor.svg", darkSrc: "/logos/cursor-dark.svg" },
+  { name: "Google Antigravity", src: "/logos/antigravity.svg" },
+  { name: "ChatGPT", src: "/logos/openai.svg", darkSrc: "/logos/openai-dark.svg" },
+  { name: "Claude", src: "/logos/claude.svg" },
 ];

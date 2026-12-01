@@ -9,10 +9,6 @@ import type { CollectionSummary } from "@/server/library";
 
 export function CollectionTile({ c, href, acceptWebsiteDrops = false }: { c: CollectionSummary; href?: string; acceptWebsiteDrops?: boolean }) {
   const { isOver, dropHandlers } = useCollectionDrop(c.id, c.name);
-  const previews = c.previews.flatMap(({ id, screenshotPath, ogImageUrl }) => {
-    const src = imageSrc(screenshotPath) ?? ogImageUrl;
-    return src ? [{ id, src }] : [];
-  }).slice(0, 3);
   return (
     <Link
       href={href ?? `/app/collections/${c.id}`}
@@ -23,6 +19,18 @@ export function CollectionTile({ c, href, acceptWebsiteDrops = false }: { c: Col
         isOver && "ring-2 ring-ring/60",
       )}
     >
+      <CollectionContents collection={c} />
+    </Link>
+  );
+}
+
+export function CollectionContents({ collection: c }: { collection: Pick<CollectionSummary, "name" | "description" | "color" | "count" | "previews"> }) {
+  const previews = c.previews.flatMap(({ id, screenshotPath, ogImageUrl }) => {
+    const src = imageSrc(screenshotPath) ?? ogImageUrl;
+    return src ? [{ id, src }] : [];
+  }).slice(0, 3);
+  return (
+    <>
       <GlassFolderCover color={c.color} previews={previews} />
       <div className="px-2 pb-1.5 pt-2.5">
         <div className="flex items-baseline justify-between gap-3">
@@ -31,6 +39,6 @@ export function CollectionTile({ c, href, acceptWebsiteDrops = false }: { c: Col
         </div>
         {c.description && <p className="mt-0.5 line-clamp-1 text-[13px] text-muted-foreground">{c.description}</p>}
       </div>
-    </Link>
+    </>
   );
 }

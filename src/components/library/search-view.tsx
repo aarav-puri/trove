@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -16,7 +16,6 @@ export function SearchControls({ initialQuery, collections }: { initialQuery: st
   const pathname = usePathname();
   const params = useSearchParams();
   const [q, setQ] = useState(initialQuery);
-  const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => setQ(initialQuery), [initialQuery]);
 
   const push = (patch: Record<string, string | null>) => {
@@ -39,25 +38,7 @@ export function SearchControls({ initialQuery, collections }: { initialQuery: st
 
   return (
     <div className="mt-6 grid gap-3">
-      <div className="relative">
-        <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
-        <input
-          ref={inputRef}
-          autoFocus
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Try “dark landing page” or “nice typography”"
-          aria-label="Search your library"
-          className="h-14 w-full rounded-2xl border bg-card pl-12 pr-24 text-[17px] shadow-[0_1px_0_oklch(0_0_0/0.03),0_12px_32px_-20px_oklch(0.2_0.01_60/0.25)] outline-none transition-shadow placeholder:text-muted-foreground/70 focus:border-ring focus:ring-4 focus:ring-ring/15"
-        />
-        <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
-          {q && (
-            <button type="button" onClick={() => setQ("")} aria-label="Clear search" className="rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
-              <X className="size-4" />
-            </button>
-          )}
-        </div>
-      </div>
+      <SearchQueryField query={q} onChange={setQ} autoFocus />
       <div className="flex flex-wrap items-center gap-2">
         <Select value={params.get("collection") ?? "all"} onValueChange={(v) => push({ collection: v === "all" ? null : (v as string) })}>
           <SelectTrigger size="sm" className="h-8 w-44" aria-label="Collection">
@@ -75,6 +56,30 @@ export function SearchControls({ initialQuery, collections }: { initialQuery: st
         <span className="ml-auto hidden text-[12px] text-muted-foreground md:inline">
           Quick search anywhere with <Kbd>⌘K</Kbd>
         </span>
+      </div>
+    </div>
+  );
+}
+
+export function SearchQueryField({ query, onChange, autoFocus }: { query: string; onChange?: (query: string) => void; autoFocus?: boolean }) {
+  return (
+    <div className="relative">
+      <Search className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
+      <input
+        autoFocus={autoFocus}
+        value={query}
+        readOnly={!onChange}
+        onChange={(e) => onChange?.(e.target.value)}
+        placeholder="Try “dark landing page” or “nice typography”"
+        aria-label="Search your library"
+        className="h-14 w-full rounded-2xl border bg-card pl-12 pr-24 text-[17px] shadow-[0_1px_0_oklch(0_0_0/0.03),0_12px_32px_-20px_oklch(0.2_0.01_60/0.25)] outline-none transition-shadow placeholder:text-muted-foreground/70 focus:border-ring focus:ring-4 focus:ring-ring/15"
+      />
+      <div className="absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-2">
+        {query && onChange && (
+          <button type="button" onClick={() => onChange("")} aria-label="Clear search" className="rounded-full p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
+            <X className="size-4" />
+          </button>
+        )}
       </div>
     </div>
   );

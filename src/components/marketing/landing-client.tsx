@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { AiIcon } from "@/components/brand/ai-icon";
@@ -12,11 +12,10 @@ import type { DemoSite } from "./demo-search";
 import { Float, SpotlightCard } from "./motion";
 
 export function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const reduce = useReducedMotion();
   return (
     <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 24, filter: "blur(6px)" }}
+      className={cn("landing-reveal", className)}
+      initial={{ opacity: 0, y: 24, filter: "blur(6px)" }}
       whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -35,11 +34,14 @@ export function LandingNav({ signedIn }: { signedIn: boolean }) {
     return () => window.removeEventListener("scroll", on);
   }, []);
   return (
-    <header className="dark fixed inset-x-0 top-3 z-50 px-3 text-foreground">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 px-3 pt-3 text-foreground">
+      {scrolled && (
+        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-linear-to-b from-background from-[45%] to-transparent" />
+      )}
       <nav
         aria-label="Main"
         className={cn(
-          "mx-auto grid h-14 max-w-[1080px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full border px-2 transition-[background-color,box-shadow,border-color] duration-300 sm:gap-5 sm:pl-5",
+          "pointer-events-auto relative mx-auto grid h-14 max-w-[1080px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-full border px-2 transition-[background-color,box-shadow,border-color] duration-300 sm:gap-5 sm:pl-5",
           scrolled ? "border-foreground/10 bg-background/90 shadow-[0_8px_32px_-16px_oklch(0.2_0.02_50/0.3)] backdrop-blur-md" : "border-transparent bg-transparent",
         )}
       >

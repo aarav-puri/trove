@@ -1,29 +1,56 @@
 import "server-only";
+
 import data from "@/server/demo-data.json";
-export type { DemoSite } from "./demo-search";
-import type { DemoSite } from "./demo-search";
+import type { CollectionSummary, SearchHit, WebsiteCard } from "@/server/library";
 
-/** The sample library (real extraction output) reused for the landing page's live previews. */
-const colName = new Map(data.collections.map((c) => [c.key, c.name]));
-const colColor = new Map(data.collections.map((c) => [c.name, c.color]));
+const collectionsByKey = new Map(data.collections.map(({ key, name, color }) => [key, { id: key, name, color }]));
+const today = Date.now();
 
-export const DEMO_SITES: DemoSite[] = (data.websites as Array<Record<string, unknown>>).map((w) => ({
-  url: w.url as string,
-  title: (w.title as string).split(/ [|–-] /)[0],
-  description: (w.description as string | null) ?? null,
-  domain: new URL(w.url as string).hostname.replace(/^www\./, ""),
-  favicon: (w.faviconUrl as string | null) ?? null,
-  shot: w.screenshotPath ? `/${w.screenshotPath as string}` : null,
-  collection: colName.get(w.collection as string) ?? "",
-  notes: w.notes as string | undefined,
-}));
+export const DEMO_WEBSITES: WebsiteCard[] = data.websites.map((site, index) => {
+  const createdAt = new Date(today - (index + 1) * 86_400_000);
+  const collection = collectionsByKey.get(site.collection) ?? null;
+  return {
+    id: `preview-${index}`,
+    url: site.url,
+    title: site.title.split(/ [|–-] /)[0],
+    description: site.description ?? null,
+    domain: new URL(site.url).hostname.replace(/^www\./, ""),
+    notes: site.notes ?? null,
+    faviconUrl: site.faviconUrl ?? null,
+    ogImageUrl: site.ogImageUrl ?? null,
+    screenshotPath: site.screenshotPath ?? null,
+    collection,
+    collectionId: collection?.id ?? null,
+    isDemo: true,
+    status: "complete",
+    statusMessage: null,
+    lockedFields: [],
+    createdAt,
+    updatedAt: createdAt,
+  };
+});
 
-export const DEMO_COLLECTIONS = data.collections.map((c) => ({
-  name: c.name,
-  description: c.description,
-  color: c.color,
-  sites: DEMO_SITES.filter((s) => s.collection === c.name),
-}));
+export const DEMO_COLLECTIONS: CollectionSummary[] = data.collections.map(({ key, name, description, color }, position) => {
+  const savedSites = DEMO_WEBSITES.filter((site) => site.collectionId === key);
+  return {
+    id: key,
+    name,
+    description,
+    color,
+    position,
+    createdAt: new Date(today),
+    isDemo: true,
+    count: savedSites.length,
+    previews: savedSites.slice(0, 3).map(({ id, screenshotPath, ogImageUrl, faviconUrl, domain }) => ({
+      id, screenshotPath, ogImageUrl, faviconUrl, domain,
+    })),
+  };
+});
 
-export const collectionColor = (name: string) => colColor.get(name) ?? "ember";
-
+export const DEMO_SEARCH_QUERY = "pricing";
+export const DEMO_SEARCH_RESULTS: SearchHit[] = DEMO_WEBSITES.flatMap((site) => {
+  const matches = Object.entries({ title: site.title, notes: site.notes, description: site.description })
+    .filter(([, value]) => value?.toLowerCase().includes(DEMO_SEARCH_QUERY))
+    .map(([field]) => field);
+  return matches.length > 0 ? [{ ...site, matchedIn: matches }] : [];
+});

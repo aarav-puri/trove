@@ -12,7 +12,6 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 /** Each line rises out of a blur with its own glass-inspired gradient. */
 export function HeroHeadline({ lines }: { lines: string[] }) {
-  const reduce = useReducedMotion();
   return (
     <span aria-label={lines.join(" ")} className="block">
       {lines.map((line, index) => (
@@ -20,7 +19,7 @@ export function HeroHeadline({ lines }: { lines: string[] }) {
           <motion.span
             className="hero-headline-line"
             data-accent={index === lines.length - 1 ? "" : undefined}
-            initial={reduce ? false : { opacity: 0, y: "0.3em", filter: "blur(10px)" }}
+            initial={{ opacity: 0, y: "0.3em", filter: "blur(10px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.9, delay: 0.1 + index * 0.22, ease: EASE }}
           >

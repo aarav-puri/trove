@@ -102,10 +102,7 @@ export function WebsiteDetail({
             }}
           />
         ) : (
-          <>
-            <h2 className="text-2xl font-medium leading-tight tracking-[-0.025em] text-balance">{w.title}</h2>
-            {w.description && <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{w.description}</p>}
-          </>
+          <WebsiteDetailHeading website={w} />
         )}
         <div className="mt-4 flex flex-wrap gap-2">
           <Button nativeButton={false} className="h-9 px-3.5" render={<a href={w.url} target="_blank" rel="noreferrer" />}>
@@ -116,18 +113,7 @@ export function WebsiteDetail({
       </div>
 
       <div className={cn("pt-5", pad)}>
-        <div className="overflow-hidden rounded-xl border p-1.5">
-          <WebsiteThumb
-            screenshotPath={w.screenshotPath}
-            ogImageUrl={w.ogImageUrl}
-            title={w.title}
-            domain={w.domain}
-            faviconUrl={w.faviconUrl}
-            pending={w.status === "pending" && !w.screenshotPath}
-            className="rounded-lg"
-            priority
-          />
-        </div>
+        <WebsiteDetailPreview website={w} />
         {w.status === "failed" && (
           <div className="mt-3 flex items-start gap-3 rounded-lg border border-ember/30 bg-ember-soft/40 px-3.5 py-3 text-[13px] leading-5">
             <TriangleAlert className="mt-0.5 size-4 shrink-0 text-ember" />
@@ -223,6 +209,38 @@ export function WebsiteDetail({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+    </div>
+  );
+}
+
+export function WebsiteDetailHeading({ website: w, as: Heading = "h2" }: {
+  website: Pick<WebsiteDetailPayload["website"], "title" | "description">;
+  as?: "h2" | "h3";
+}) {
+  return (
+    <>
+      <Heading className="text-2xl font-medium leading-tight tracking-[-0.025em] text-balance">{w.title}</Heading>
+      {w.description && <p className="mt-2 text-[14px] leading-6 text-muted-foreground">{w.description}</p>}
+    </>
+  );
+}
+
+export function WebsiteDetailPreview({ website: w, priority = true }: {
+  website: Pick<WebsiteDetailPayload["website"], "screenshotPath" | "ogImageUrl" | "title" | "domain" | "faviconUrl" | "status">;
+  priority?: boolean;
+}) {
+  return (
+    <div className="overflow-hidden rounded-xl border p-1.5">
+      <WebsiteThumb
+        screenshotPath={w.screenshotPath}
+        ogImageUrl={w.ogImageUrl}
+        title={w.title}
+        domain={w.domain}
+        faviconUrl={w.faviconUrl}
+        pending={w.status === "pending" && !w.screenshotPath}
+        className="rounded-lg"
+        priority={priority}
+      />
     </div>
   );
 }

@@ -149,6 +149,139 @@
   font-variant-numeric: tabular-nums;
 }
 
+.trove-landing {
+  --background: #111111;
+  --trove-paper: #f5efe6;
+  --trove-sand: #e6d5b8;
+}
+
+.trove-hero-art {
+  position: relative;
+  pointer-events: none;
+  width: min(100%, 14rem);
+  aspect-ratio: 1;
+}
+
+.trove-hero-art-back,
+.trove-hero-art-page {
+  position: absolute;
+  border-radius: 13%;
+  box-shadow: inset 0 -2px 0 #856c482e, 0 5px 10px #0005;
+}
+
+.trove-hero-art-back {
+  inset: 24% 15% 18% 22%;
+  transform: rotate(9deg);
+  background: var(--trove-sand);
+}
+
+.trove-hero-art-page {
+  inset: 18% 25% 25% 12%;
+  transform: rotate(-9deg);
+  background: var(--trove-paper);
+}
+
+.trove-hero-art-browser span {
+  position: absolute;
+  inset: 16% 16% auto;
+  height: 19%;
+  border-bottom: 1px solid #856c4859;
+}
+
+.trove-hero-art-browser span::before {
+  content: "";
+  display: block;
+  width: 9%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ae7758;
+  box-shadow: 0.8em 0 #d4bd99;
+  font-size: clamp(3px, 0.75vw, 10px);
+}
+
+.trove-hero-art:has(.trove-hero-art-saved) .trove-hero-art-back {
+  transform: rotate(-10deg);
+  inset: 24% 24% 18% 13%;
+}
+
+.trove-hero-art-saved {
+  transform: rotate(8deg);
+  inset-inline: 23% 14%;
+}
+
+.trove-hero-art-saved span {
+  position: absolute;
+  inset: 0 16% auto auto;
+  width: 29%;
+  height: 47%;
+  background: #bd8664;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+@media (width < 64rem) {
+  .trove-hero-art {
+    max-width: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trove-landing :is(.landing-reveal, .hero-headline-line) {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* The closing mark enlarges the three layers and folded corner in the Trove logo. */
+.trove-closing-mark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: min(100%, 34rem);
+  height: clamp(13rem, 35vw, 19rem);
+  margin-inline: auto;
+  background: radial-gradient(ellipse closest-side, #e6d5b818, #e6d5b808 55%, transparent);
+}
+
+.trove-closing-mark > span {
+  grid-area: 1 / 1;
+  width: clamp(6.75rem, 16vw, 9.5rem);
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #f5efe6a6;
+  border-radius: 16%;
+  background: linear-gradient(155deg, #f5efe6, #e6d5b8);
+  box-shadow: inset 0 -5px 7px #836b4d25, 5px 8px 16px #0e0e0e80;
+  transform: translateY(var(--offset)) scaleY(.73) rotate(-45deg);
+}
+
+.trove-closing-mark > span:first-child {
+  --offset: 24%;
+  background: linear-gradient(155deg, #e6d5b8, #b7a183);
+}
+
+.trove-closing-mark > span:nth-child(2) {
+  --offset: 3%;
+  background: linear-gradient(155deg, #eee3d1, #cbb798);
+}
+
+.trove-closing-mark > span:last-child {
+  --offset: -18%;
+}
+
+.trove-closing-mark > span:last-child::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 37%;
+  aspect-ratio: 1;
+  border-bottom-left-radius: 20%;
+  background: linear-gradient(145deg, #e6c8a1, #c9a47c);
+  box-shadow: -2px 3px 5px #836b4d35;
+}
+
 /* Hairline grid that frames marketing sections */
 @utility grid-lines {
   background-image:
