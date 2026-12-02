@@ -83,7 +83,7 @@ export default async function Landing() {
         <div className="mx-auto max-w-[1080px]">
           <Reveal className="max-w-xl">
             <h2 className="text-[34px] font-medium leading-[1.06] tracking-[-0.035em] md:text-[46px]">Trove MCP</h2>
-            <p className="mt-4 text-[17px] leading-7 text-muted-foreground">Connect a compatible AI app so it can use the sites you like as design references when building your website.</p>
+            <p className="mt-4 text-[17px] leading-7 text-muted-foreground">Connect a compatible AI agent so it can use the sites you like as design references when building your website.</p>
           </Reveal>
           <Reveal delay={0.1} className="mt-12">
             <AssistantExamples />
