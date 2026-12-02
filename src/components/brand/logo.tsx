@@ -1,10 +1,10 @@
 import { cn } from "@/lib/utils";
 
-/** Trove’s cream stack of saved pages with a folded terracotta corner. */
+/** Trove’s cream stack of saved pages with a sand-colored fold. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/trove-mark.png" alt="" width={24} height={24} className={cn("size-6", className)} />
+    <img src="/brand/trove-mark.svg" alt="" width={24} height={24} className={cn("size-6 shrink-0", className)} />
   );
 }
 

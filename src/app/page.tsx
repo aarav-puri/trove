@@ -3,7 +3,7 @@ import { getSession } from "@/server/session";
 import { AssistantExamples, LandingNav, Reveal } from "@/components/marketing/landing-client";
 import { HeroHeadline } from "@/components/marketing/motion";
 import { LogoMarquee, MCP_CLIENTS } from "@/components/ui/logo-marquee";
-import { Logo } from "@/components/brand/logo";
+import { Logo, LogoMark } from "@/components/brand/logo";
 import { CollectionsPreview, LibraryPreview, SavedWebsitePreview, SearchPreview } from "@/components/marketing/app-previews";
 
 const features = [
@@ -37,7 +37,7 @@ export default async function Landing() {
     <div className="trove-landing dark relative overflow-x-clip bg-background text-foreground">
       <LandingNav signedIn={!!session} />
 
-      <section className="relative px-4 pb-24 pt-28 md:pt-44">
+      <section className="trove-hero-backdrop relative px-4 pb-24 pt-28 md:pt-44">
         <div className="relative mx-auto grid max-w-[1420px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-1 gap-y-6 text-center lg:grid-cols-[minmax(0,1fr)_40rem_minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_48rem_minmax(0,1fr)]">
           <h1 className="col-span-3 row-start-1 text-balance text-[44px] font-medium leading-[1.02] tracking-[-0.045em] md:text-[64px] lg:col-span-1 lg:col-start-2 xl:text-[76px]">
             <HeroHeadline lines={["Save the sites you like.", "Find them again."]} />
@@ -97,9 +97,7 @@ export default async function Landing() {
       <section className="px-4 pb-28 pt-16 md:pb-36 md:pt-20">
         <Reveal className="relative mx-auto max-w-2xl text-center">
           <div className="trove-closing-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
+            <LogoMark className="h-auto w-[clamp(10rem,24vw,14rem)]" />
           </div>
           {cta}
         </Reveal>

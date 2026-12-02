@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 224">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#e6d5b8"/>
+      <stop offset="1" stop-color="#b7a183"/>
+    </linearGradient>
+    <linearGradient id="middle" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#eee3d1"/>
+      <stop offset="1" stop-color="#cbb798"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".55" y2="1">
+      <stop stop-color="#f5efe6"/>
+      <stop offset="1" stop-color="#e6d5b8"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e6c8a1"/>
+      <stop offset="1" stop-color="#c9a47c"/>
+    </linearGradient>
+    <filter id="layer-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#372a1b" flood-opacity=".34"/>
+    </filter>
+    <clipPath id="page">
+      <rect x="-76" y="-76" width="152" height="152" rx="24"/>
+    </clipPath>
+  </defs>
+  <g stroke="#f5efe6" stroke-opacity=".65">
+    <rect x="-76" y="-76" width="152" height="152" rx="24" fill="url(#base)" transform="translate(112 140) scale(1 .73) rotate(-45)"/>
+    <g filter="url(#layer-shadow)">
+      <rect x="-76" y="-76" width="152" height="152" rx="24" fill="url(#middle)" transform="translate(112 108) scale(1 .73) rotate(-45)"/>
+    </g>
+    <g filter="url(#layer-shadow)">
+      <g transform="translate(112 76) scale(1 .73) rotate(-45)">
+        <rect x="-76" y="-76" width="152" height="152" rx="24" fill="url(#paper)"/>
+        <path d="M20-76h56v56H31a11 11 0 0 1-11-11z" fill="url(#fold)" stroke="none" clip-path="url(#page)"/>
+      </g>
+    </g>
+  </g>
+</svg>
