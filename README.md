@@ -10,7 +10,7 @@
 
 Trove is a library for the websites whose design you love. Save a site and Trove keeps its screenshot, page text and your notes. Then AI agents can pull from it over MCP when they design something for you.
 
-[**Open Trove**](https://trove-library.vercel.app) · [How it works](#how-it-works) · [Connecting assistants](#connecting-assistants) · [Run it locally](#run-it-locally)
+[**Open Trove**](https://trove-library.vercel.app) · [How it works](#how-it-works) · [Connecting assistants](#connecting-assistants)
 
 ![Next.js 16](https://img.shields.io/badge/Next.js-16-0a0a0a?logo=nextdotjs&logoColor=white)
 ![React 19](https://img.shields.io/badge/React-19-333333?logo=react&logoColor=white)
@@ -79,36 +79,6 @@ scripts/            Local Postgres (PGlite) server, sample library builder
 tests/              RLS and concurrency checks
 brand/              Logo and illustration masters
 ```
-
-## Run it locally
-
-Requires Node 20.9+.
-
-```bash
-npm install
-npm run dev:local                     # local Postgres (PGlite) on :5433 and Next.js on :3000
-```
-
-Or point `DATABASE_URL` at your own Postgres and run `npm run dev`.
-
-Create `.env.local` (see `.env.example`):
-
-```bash
-BETTER_AUTH_SECRET=...                # openssl rand -hex 32
-BETTER_AUTH_URL=http://localhost:3000 # also the OAuth issuer and MCP resource
-DATABASE_URL=postgres://...           # set automatically by npm run dev:local
-SCREENSHOT_PROVIDER=local-chrome      # or off
-AI_GATEWAY_API_KEY=...                # optional: summaries, suggestions, search by meaning
-```
-
-| Command | What it does |
-| --- | --- |
-| `npm run dev:local` | Local Postgres and the Next dev server |
-| `npm run dev` | Next only, against your own `DATABASE_URL` |
-| `npm run db` | Local Postgres only |
-| `npm run test:rls` | Runs the migrations on an in-memory Postgres and checks row-level security |
-| `npm run test:db` | Stress test: 200 parallel RLS transactions across 4 pools |
-| `npm run build:demo` | Rebuilds the sample library shown to new accounts |
 
 ## Deploying
 
